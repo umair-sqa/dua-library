@@ -105,9 +105,26 @@ export function PrayerTracker() {
           const value = records[key] ?? "Not recorded";
           return <div className="tracker-row" key={part}>
             <span>{part}{part === "Witr" ? " · separate entry" : ""}</span>
-            <select aria-label={prayer + " " + part + " status"} value={value} onChange={e => update(key, e.target.value as Status)}>
-              {statusOptions.map(option => <option key={option}>{option}</option>)}
-            </select>
+            <div className="tracker-controls">
+              <label className="tracker-prayed-check">
+                <input
+                  type="checkbox"
+                  aria-label={prayer + " " + part + " prayed"}
+                  checked={value === "Prayed"}
+                  onChange={e => update(key, e.target.checked ? "Prayed" : "Not recorded")}
+                />
+                <span>Prayed</span>
+              </label>
+              <select
+                aria-label={prayer + " " + part + " other status"}
+                value={value === "Missed" || value === "Qada" ? value : "Not recorded"}
+                onChange={e => update(key, e.target.value as Status)}
+              >
+                <option value="Not recorded">Other status</option>
+                <option value="Missed">Missed</option>
+                <option value="Qada">Qada</option>
+              </select>
+            </div>
           </div>;
         })}
       </article>)}
