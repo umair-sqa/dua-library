@@ -407,7 +407,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .tracker-prayers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .tracker-prayer h3 { margin:0 0 10px; font:600 17px 'Playfair Display',serif; }
 .tracker-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); font-size:11px; }
-.tracker-row select { max-width:155px; border:1px solid var(--line); border-radius:8px; padding:8px; color:var(--ink); background:white; font-size:10px; }
+.tracker-controls { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.tracker-prayed-check { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 10px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:white; font-size:10px; cursor:pointer; }
+.tracker-prayed-check input { width:16px; height:16px; margin:0; accent-color:var(--green); cursor:pointer; }
+.tracker-row select { max-width:135px; min-height:36px; border:1px solid var(--line); border-radius:8px; padding:8px; color:var(--ink); background:white; font-size:10px; }
 .tracker-calendar { margin-top:2px; }
 .tracker-month-nav { gap:10px; font-size:11px; }
 .tracker-month-nav button { border:1px solid var(--line); border-radius:8px; background:white; width:30px; height:30px; color:var(--green); cursor:pointer; font-size:18px; }
