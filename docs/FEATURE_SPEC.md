@@ -94,7 +94,7 @@ Priority categories:
 Include the relevant Janazah supplications in both the Daily Duas collection and the Namaz Janaza learning section, using a shared canonical content record to prevent divergent copies.
 
 ### 6.2 Arabic script and typography — Indo-Pak format
-**Required default: Indo-Pak Arabic script presentation**, matching the Arabic orthographic style commonly used in South Asian (Pakistan/India) printed Islamic books and Qur'an editions.
+**Required and exclusive presentation: Indo-Pak Arabic script.** All Arabic dua text published in the library must use verified Indo-Pak orthography, matching the style commonly used in South Asian (Pakistan/India) printed Islamic books and Qur'an editions. Uthmani is not an alternative display mode in this product scope.
 
 Requirements:
 - Use a suitable, properly licensed Indo-Pak Arabic font with full Arabic glyph coverage and shaping. Evaluate a Naskh/Nastaliq-compatible Arabic font; do not assume ordinary browser Arabic fallback will match Indo-Pak print.
@@ -103,16 +103,16 @@ Requirements:
 - Do not rewrite, simplify, or alter the Arabic wording merely to fit a font.
 - Provide a font fallback and test on Android, iOS, Windows and desktop browsers.
 - Keep the Arabic source text separate from font/rendering choices. Font changes must not mutate content.
-- If a particular source only provides Uthmani or another orthographic form, label the text source accurately; do not silently claim it is Indo-Pak text. Obtain/verify an Indo-Pak transcription before presenting it as such.
+- If a source only provides Uthmani or another orthographic form, do not publish that text as the library's Arabic entry. Obtain and verify an accurate Indo-Pak transcription against the source before publication. Do not silently convert or relabel orthography.
 
 ### 6.3 Dua entry fields
 Each supplication should have:
 - Stable ID and chapter/topic number where applicable
 - Arabic original in the verified source orthography
-- Script/orthography label (Indo-Pak, Uthmani, or other verified form)
-- Transliteration (optional, toggleable)
-- English meaning (optional, toggleable)
-- Urdu meaning (planned; reviewed translation)
+- Script/orthography label: Indo-Pak (required)
+- Transliteration (toggleable)
+- English meaning (required, toggleable)
+- Urdu meaning (required, toggleable)
 - Urdu/Roman Urdu search aliases where useful
 - Repetition count or timing instruction when stated by source
 - Source book, hadith collection, reference number and stable link
@@ -129,7 +129,7 @@ Do not invent missing wording, reference numbers, grades or repetition counts. P
 - Copy/share text with source attribution.
 - Toggle Arabic, transliteration, English and Urdu.
 - Adjustable Arabic font size.
-- Audio recitation is a future enhancement; use verified reciters and exact matching text.
+- Audio recitation is deferred to a later phase and is not part of the current implementation scope. When introduced, use verified reciters and ensure the recording matches the exact published Indo-Pak Arabic text.
 - Daily dua widget should rotate from the reviewed library and link to the full entry.
 
 ### 6.5 Source and rights governance
@@ -138,24 +138,25 @@ Use the linked Ahadith.co.uk index as a topic coverage reference, not as blanket
 ### 6.6 Acceptance criteria
 1. The library grows beyond the 11 starter entries and is organised against the 129-topic index.
 2. Each topic can contain multiple dua entries.
-3. Arabic is displayed in the verified Indo-Pak style by default where that text is available.
-4. Orthography is labelled accurately and never silently converted.
-5. RTL layout and diacritics render correctly on mobile and desktop.
-6. Every published entry has a traceable source or is clearly marked as awaiting verification and withheld from public display.
+3. Every published Arabic dua uses verified Indo-Pak orthography; Uthmani is not offered as an alternative display mode.
+4. RTL layout and diacritics render correctly on mobile and desktop.
+5. Every published entry has a traceable source or is clearly marked as awaiting verification and withheld from public display.
+6. English and Urdu meanings are available for every published entry; users can toggle each independently.
 7. Search and category filters cover the supported languages and fields.
-8. User can toggle transliteration and translations independently.
-9. Favourites and memorisation actions remain distinct.
-10. Janazah and Salah dua entries reuse canonical records.
-11. Repetition counts and variants are shown only when supported by the source.
-12. Content is reviewed before publication.
+8. User can toggle transliteration and both translations independently.
+9. Audio recitation is excluded from the current phase and documented as a later enhancement.
+10. Favourites and memorisation actions remain distinct.
+11. Janazah and Salah dua entries reuse canonical records.
+12. Repetition counts and variants are shown only when supported by the source.
+13. Content is reviewed before publication.
 
 ## 7. Namaz ka Tareeqa
 
-Step-by-step prayer education; separate Fard, Sunnah and Witr explanations; rak'ah-by-rak'ah breakdown; Arabic recitations, transliteration and translation; evidence references; clearly identify selected fiqh method and recognised differences; qualified scholarly review before authoritative presentation.
+Step-by-step prayer education; separate Fard, Sunnah and Witr explanations; rak'ah-by-rak'ah breakdown; verified Indo-Pak Arabic recitations, transliteration, and both English and Urdu translations; evidence references; clearly identify selected fiqh method and recognised differences; qualified scholarly review before authoritative presentation.
 
 ## 8. Namaz Janaza
 
-Step-by-step method, takbir-by-takbir explanation, Arabic supplications in verified Indo-Pak presentation where available, transliteration and translation, adult and child variants where verified, source references and notes on recognised differences. Qualified review before publication.
+Step-by-step method, takbir-by-takbir explanation, Arabic supplications in verified Indo-Pak presentation, transliteration, and both English and Urdu translations, adult and child variants where verified, source references and notes on recognised differences. Qualified review before publication.
 
 ## 9. Islamic / Hijri Calendar
 
