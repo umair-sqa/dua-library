@@ -13,209 +13,168 @@ The product must distinguish:
 ## 2. Primary navigation
 
 - Home / Dashboard
-- Learning
-  - Namaz ka Tareeqa
-  - Namaz Janaza
-  - Wudu and Ghusl
-- Daily Worship
-  - Daily Duas
-  - 99 Names of Allah
-  - Tasbih Counter
-  - Prayer Tracker
+- Learning: Namaz ka Tareeqa, Namaz Janaza, Wudu and Ghusl
+- Daily Worship: Daily Duas, 99 Names of Allah, Tasbih Counter, Prayer Tracker
 - Islamic Calendar
-- Islamic Tools
-  - Prayer Times
-  - Qibla Finder
-  - Zakat and Fitra calculators
+- Islamic Tools: Prayer Times, Qibla Finder, Zakat and Fitra calculators
 - Hadith of the Day
 
 ## 3. Home dashboard
 
-Users can choose which widgets appear:
-- Prayer times
-- Today's prayer progress
-- Daily dua
-- Hadith of the day
-- Current Hijri date and upcoming Islamic dates
-
-The dashboard should link to the detailed Prayer Tracker and calendar views. Widget preferences should eventually persist across sessions and devices when accounts are introduced.
+Users can choose which widgets appear: prayer times, today's prayer progress, daily dua, hadith of the day, current Hijri date and upcoming Islamic dates. Dashboard links to the detailed Prayer Tracker and calendar views. Preferences should eventually persist across sessions and devices when accounts are introduced.
 
 ## 4. Prayer Tracker — approved scope
 
 ### 4.1 Scope decision
-
-Track both:
-1. The five obligatory (Fard) daily prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha.
-2. Sunnah prayers and Witr.
-
-Nafl prayers are outside the initial approved scope. They may be considered as a later optional extension.
+Track both the five obligatory (Fard) daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha) and Sunnah prayers and Witr. Nafl prayers are outside the initial approved scope.
 
 ### 4.2 Recording method
-
-**Manual recording only.** The user explicitly marks each prayer or prayer component. Prayer-time notifications, automatic completion, and inferred completion are not part of the initial scope.
-
-A prayer's arrival time must never automatically mark it as prayed. A reminder, if added in a later phase, must not change a record without user confirmation.
+**Manual recording only.** The user explicitly marks each prayer or prayer component. Prayer-time notifications, automatic completion, and inferred completion are not part of the initial scope. Prayer arrival must never automatically mark a prayer as prayed.
 
 ### 4.3 Daily tracker view
+Show the five prayer groups in chronological order. Each group distinguishes Fard, Sunnah and Witr; Witr belongs to the Isha/night group but has its own independently markable record.
 
-For the selected local date, show the five daily prayer groups in chronological order:
-- Fajr
-- Dhuhr
-- Asr
-- Maghrib
-- Isha
-
-Each group must show its relevant prayer components, with Fard, Sunnah and Witr clearly distinguished. Witr belongs to the Isha/night prayer group but must have its own independently markable record.
-
-For each applicable component, allow the user to record a status:
-- Not recorded (default)
-- Prayed
-- Missed
-- Qada / made up (where applicable)
-
-The user must be able to edit or correct a previously entered status. Store the date and the user's local timezone so records are associated with the intended local day.
-
-Do not infer that an unrecorded prayer was missed. Display it as **Not recorded** until the user chooses a status.
+Statuses: Not recorded (default), Prayed, Missed, Qada / made up (where applicable). Users can edit or correct a status. Store the local prayer date and timezone. Never infer that an unrecorded prayer was missed.
 
 ### 4.4 Sunnah detail and fiqh configuration
-
-The product must not hardcode a single universal Sunnah rak'ah pattern. Sunnah classifications and rak'ah details can vary by school of fiqh and by prayer.
-
-The first implementation should support separately labelled Fard, Sunnah and Witr entries, while the exact Sunnah subcategories and rak'ah presets remain configurable. Before publishing detailed rak'ah counts or labels, confirm the selected fiqh preset and have the content reviewed by a qualified scholar.
-
-Potential future configuration:
-- Madhhab / fiqh reference
-- Sunnah Mu'akkadah
-- Sunnah Ghayr Mu'akkadah
-- Witr method and rak'ah configuration
-
-Do not treat differences between recognised schools as errors.
+Do not hardcode one universal Sunnah rak'ah pattern. Sunnah classifications and rak'ah details vary by school and prayer. Initially support separately labelled Fard, Sunnah and Witr entries; keep Sunnah subcategories and rak'ah presets configurable. Before publishing detailed counts or labels, confirm the selected fiqh preset and obtain qualified scholarly review. Potential configuration: madhhab, Sunnah Mu'akkadah, Sunnah Ghayr Mu'akkadah, Witr method and rak'ah configuration. Do not treat recognised differences as errors.
 
 ### 4.5 Monthly prayer calendar
-
-Provide a month view connected to the daily tracker.
-
-Each date should have an aggregate visual indicator:
-- All tracked components marked prayed
-- Some components prayed and some missed / not recorded
-- No records entered
-
-The legend and accessible text must explain what each indicator means. Do not colour a date as a failure solely because no record exists.
-
-Selecting a date opens that day's detailed record, where the user can inspect and edit each Fard, Sunnah and Witr entry.
-
-The calendar should support navigation between months and should be reachable from both Prayer Tracker and the Islamic Calendar. The Hijri date should be displayed alongside the Gregorian date when available.
+Provide a month view connected to the daily tracker. Each date indicates all tracked components prayed, partial records, or no records. Explain indicators accessibly; never colour a date as failure solely because no record exists. Selecting a date opens its detailed editable records. Calendar is reachable from both Prayer Tracker and Islamic Calendar; show Hijri date alongside Gregorian date when available.
 
 ### 4.6 Progress and summaries
+Show daily completion, weekly and monthly totals, Fard and Sunnah separately, Witr separately, and number of entries not recorded. Use only explicit records; Not recorded is not Missed.
 
-Show useful summaries without shaming language:
-- Daily completion by prayer component
-- Weekly and monthly totals
-- Fard and Sunnah progress shown separately
-- Witr progress shown separately
-- Number of entries not yet recorded
-
-Progress calculations must use only explicit user records. Not recorded is not equivalent to missed.
-
-### 4.7 Data and privacy requirements
-
-For each record, store at minimum:
-- User identifier (once accounts exist; local anonymous identifier before then)
-- Local prayer date
-- Prayer group (Fajr, Dhuhr, Asr, Maghrib, Isha)
-- Component type (Fard, Sunnah, Witr)
-- Optional Sunnah subtype / rak'ah preset when configured
-- Status
-- Created and updated timestamps
-- Timezone identifier
-
-Prayer records are private personal information. They must not be publicly visible or shared by default. Provide an explicit delete/edit path. If accounts and cloud sync are added, enforce user-level access controls and secure storage.
+### 4.7 Data and privacy
+Store user identifier (once accounts exist; local anonymous identifier before then), local prayer date, prayer group, component type, optional Sunnah subtype/rak'ah preset, status, timestamps and timezone. Records are private personal information and must not be public by default. Provide edit/delete. Cloud sync requires user-level access controls and secure storage.
 
 ### 4.8 Acceptance criteria
-
-1. A user can open today's tracker and see Fajr, Dhuhr, Asr, Maghrib and Isha.
+1. Today's tracker shows all five prayers.
 2. Fard, Sunnah and Witr are visibly differentiated.
-3. A user can manually mark an applicable component as Prayed, Missed or Qada; the initial state is Not recorded.
-4. A user can edit a previously recorded status.
-5. Witr can be recorded independently from the other Isha components.
-6. The monthly calendar reflects the saved daily records.
-7. Selecting a calendar date opens its exact prayer records.
-8. A day with no records is shown as No records / Not recorded, not as missed.
-9. Weekly and monthly summaries count only explicit records and show Fard, Sunnah and Witr separately.
-10. Prayer-time arrival does not automatically alter tracker status.
-11. Records remain associated with the correct local date and timezone.
-12. The UI explains that the tracker is a personal record and does not determine the validity or acceptance of a prayer.
+3. Applicable components can be manually marked Prayed, Missed or Qada; default is Not recorded.
+4. Previously recorded status can be edited.
+5. Witr is independently recorded.
+6. Monthly calendar reflects saved records.
+7. Selecting a date opens that date's records.
+8. No records is not shown as missed.
+9. Summaries count explicit records and separate Fard, Sunnah and Witr.
+10. Prayer-time arrival does not alter status.
+11. Records use correct local date/timezone.
+12. UI explains this is a personal record, not a judgement on validity or acceptance.
 
 ## 5. Prayer Times
 
-- Show Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha.
-- Sunrise must be clearly labelled as a solar event, not a salah.
-- Allow location and calculation method selection.
-- Display calculated clock times with the calculation method and location.
-- Explain the hadith-based beginning and ending markers separately from calculated clock times.
-- Explain that local mosque timetables and moon / solar calculation conventions may differ.
-- Do not present API-generated times as times stated verbatim in hadith.
+Show Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha. Sunrise is a solar event, not a salah. Allow location and calculation method selection. Display calculated times with method and location. Explain hadith-based boundaries separately from clock times; local timetables and calculation conventions may differ. Do not present API times as verbatim hadith timings.
 
-## 6. Daily Duas
+## 6. Daily Duas — expanded collection requirement
 
-- Arabic, transliteration and translation controls.
-- Search and category filtering.
-- Save and memorise actions.
-- Copy action.
-- Each entry must include a traceable Qur'an or hadith source.
-- Verify Arabic text, translation, hadith numbering and grading before publication.
-- Do not label a narration authentic unless its grading is verified.
+### 6.1 Collection scope
+The current 11-item starter list is insufficient. Build a searchable, categorised collection based on the chapter/topic index of **Hisnul Muslim / Fortress of the Muslim** referenced by the user: https://ahadith.co.uk/fortressofthemuslim.php
+
+The referenced index exposes 129 topic/chapter headings, spanning daily life, worship, prayer, morning/evening adhkar, sleep, hardship, illness, death and Janazah, weather, food, travel, Hajj/Umrah, social etiquette, protection, repentance and dhikr. Treat the 129 headings as a coverage checklist, not as a claim that there are exactly 129 individual duas: some chapters contain multiple supplications.
+
+Priority categories:
+- Waking, sleeping and night-time
+- Dressing and personal routine
+- Toilet and purification / Wudu
+- Leaving and entering home
+- Mosque and Adhan
+- Salah recitations and post-salah adhkar
+- Morning and evening adhkar
+- Witr and Qunoot
+- Anxiety, distress, fear, debt and repentance
+- Illness, death, Janazah, condolences and graves
+- Weather, rain and natural events
+- Fasting, food and meals
+- Family, marriage and social interactions
+- Home, market, transport and travel
+- Hajj, Umrah and sacred places
+- General dhikr, praise, salawat and protection
+
+Include the relevant Janazah supplications in both the Daily Duas collection and the Namaz Janaza learning section, using a shared canonical content record to prevent divergent copies.
+
+### 6.2 Arabic script and typography — Indo-Pak format
+**Required default: Indo-Pak Arabic script presentation**, matching the Arabic orthographic style commonly used in South Asian (Pakistan/India) printed Islamic books and Qur'an editions.
+
+Requirements:
+- Use a suitable, properly licensed Indo-Pak Arabic font with full Arabic glyph coverage and shaping. Evaluate a Naskh/Nastaliq-compatible Arabic font; do not assume ordinary browser Arabic fallback will match Indo-Pak print.
+- Preserve original Arabic text, harakat/diacritics, hamza, madd, shaddah, sukun, punctuation and waqf marks where supplied by the verified source.
+- Use correct right-to-left direction, Arabic language tagging, suitable line height and responsive sizing.
+- Do not rewrite, simplify, or alter the Arabic wording merely to fit a font.
+- Provide a font fallback and test on Android, iOS, Windows and desktop browsers.
+- Keep the Arabic source text separate from font/rendering choices. Font changes must not mutate content.
+- If a particular source only provides Uthmani or another orthographic form, label the text source accurately; do not silently claim it is Indo-Pak text. Obtain/verify an Indo-Pak transcription before presenting it as such.
+
+### 6.3 Dua entry fields
+Each supplication should have:
+- Stable ID and chapter/topic number where applicable
+- Arabic original in the verified source orthography
+- Script/orthography label (Indo-Pak, Uthmani, or other verified form)
+- Transliteration (optional, toggleable)
+- English meaning (optional, toggleable)
+- Urdu meaning (planned; reviewed translation)
+- Urdu/Roman Urdu search aliases where useful
+- Repetition count or timing instruction when stated by source
+- Source book, hadith collection, reference number and stable link
+- Hadith grading and grading source where verified
+- Context / usage note where supported
+- Editorial review state and last verification date
+
+Do not invent missing wording, reference numbers, grades or repetition counts. Preserve multiple authentic variants as separate linked variants rather than merging them into a composite text.
+
+### 6.4 Dua library interactions
+- Search across title, Arabic, transliteration, English and Urdu.
+- Filter by topic and time/context.
+- Save favourites and mark memorised.
+- Copy/share text with source attribution.
+- Toggle Arabic, transliteration, English and Urdu.
+- Adjustable Arabic font size.
+- Audio recitation is a future enhancement; use verified reciters and exact matching text.
+- Daily dua widget should rotate from the reviewed library and link to the full entry.
+
+### 6.5 Source and rights governance
+Use the linked Ahadith.co.uk index as a topic coverage reference, not as blanket permission to copy its complete editorial content. Verify each Arabic text and reference against the cited primary hadith/Qur'an source or a trusted edition. Record source attribution and licensing/permission status for translations, transliterations, audio and any copyrighted edition-specific material. Do not scrape or republish a complete book's protected translation without confirming rights. Qualified review is required for religious content.
+
+### 6.6 Acceptance criteria
+1. The library grows beyond the 11 starter entries and is organised against the 129-topic index.
+2. Each topic can contain multiple dua entries.
+3. Arabic is displayed in the verified Indo-Pak style by default where that text is available.
+4. Orthography is labelled accurately and never silently converted.
+5. RTL layout and diacritics render correctly on mobile and desktop.
+6. Every published entry has a traceable source or is clearly marked as awaiting verification and withheld from public display.
+7. Search and category filters cover the supported languages and fields.
+8. User can toggle transliteration and translations independently.
+9. Favourites and memorisation actions remain distinct.
+10. Janazah and Salah dua entries reuse canonical records.
+11. Repetition counts and variants are shown only when supported by the source.
+12. Content is reviewed before publication.
 
 ## 7. Namaz ka Tareeqa
 
-- Step-by-step prayer education.
-- Separate Fard, Sunnah and Witr explanations.
-- Rak'ah-by-rak'ah breakdown.
-- Arabic recitations, transliteration and translation.
-- Evidence references.
-- Clearly identify the selected fiqh method and disclose recognised differences.
-- Obtain qualified scholarly review before treating the guide as authoritative.
+Step-by-step prayer education; separate Fard, Sunnah and Witr explanations; rak'ah-by-rak'ah breakdown; Arabic recitations, transliteration and translation; evidence references; clearly identify selected fiqh method and recognised differences; qualified scholarly review before authoritative presentation.
 
 ## 8. Namaz Janaza
 
-- Step-by-step method.
-- Takbir-by-takbir explanation.
-- Supplications in Arabic, transliteration and translation.
-- Adult and child supplication variants where verified.
-- Source references and notes on recognised differences.
-- Qualified review before publication.
+Step-by-step method, takbir-by-takbir explanation, Arabic supplications in verified Indo-Pak presentation where available, transliteration and translation, adult and child variants where verified, source references and notes on recognised differences. Qualified review before publication.
 
 ## 9. Islamic / Hijri Calendar
 
-- Gregorian and Hijri date display.
-- Twelve Hijri months.
-- Islamic observances and date information.
-- Clear notice that calculated Hijri dates may differ from local moon-sighting decisions.
-- Entry points to the monthly Prayer Tracker calendar without conflating the two calendars' purposes.
+Gregorian and Hijri date display, twelve Hijri months, Islamic observances and date information, notice that calculated Hijri dates may differ from local moon-sighting decisions, and entry points to the monthly Prayer Tracker calendar without conflating the calendars' purposes.
 
 ## 10. Hadith of the Day
 
-- Daily selected narration.
-- Arabic where verified, translation and source.
-- Link to the full narration and context.
-- Verified grading where applicable.
-- Content rotation must not imply that a narration is authentic without evidence.
+Daily selected narration, Arabic where verified, translation and source, link to full narration and context, verified grading where applicable. Rotation must not imply authenticity without evidence.
 
-## 11. Current implementation versus planned work
+## 11. Additional product opportunities
+
+Recommended later additions: Qibla finder, Wudu and Ghusl guides, 99 Names of Allah, Tasbih/dhikr counter, Zakat calculator, Ramadan planner, fasting tracker, Hajj and Umrah guide, family learning mode, offline access, audio recitation, Urdu translations, and private account-based sync. Prioritise source quality and core prayer/dua coverage before adding many utilities.
+
+## 12. Current implementation versus planned work
 
 The initial application contains a dashboard, a small starter dua collection, introductory Salah and Janazah guides, AlAdhan prayer-time and Hijri-date lookups, and basic page navigation.
 
-The Prayer Tracker described in Section 4 is an approved feature specification, **not yet implemented**. Persistent user accounts, cloud-synced preferences, reminders, a complete dua library, detailed madhhab-specific prayer content, and a full event calendar remain future work.
+The Prayer Tracker in Section 4 and expanded Dua Library in Section 6 are approved specifications, **not yet implemented**. Persistent accounts, cloud-synced preferences, reminders, detailed madhhab-specific prayer content, and full event calendar remain future work.
 
-## 12. Content governance
+## 13. Content governance
 
-Religious content must be reviewed before publication. Each content item should retain:
-- Original source and stable link
-- Reference number / ayah
-- Translation attribution or translation review status
-- Hadith grading and grading source when relevant
-- Fiqh school / scope label where applicable
-- Review status and reviewer
-- Last verified date
-
-The website should present differences respectfully and avoid issuing unsourced rulings.
+Religious content must be reviewed before publication. Each item should retain original source and stable link, reference number/ayah, translation attribution/review status, hadith grading and grading source when relevant, fiqh school/scope label where applicable, review status/reviewer and last verified date. Present differences respectfully and avoid unsourced rulings.
