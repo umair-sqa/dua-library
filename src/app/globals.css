@@ -278,3 +278,22 @@ button { -webkit-tap-highlight-color: transparent; }
   .prayer-grid strong { font-size: 11px; }
   .hero-symbol { display: none; }
 }
+
+/* Urdu translation typography for the Dua Library */
+.urdu-meaning {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  font-size: 16px !important;
+  line-height: 2.25 !important;
+  color: #34483d !important;
+  padding: 8px 12px;
+  margin: 12px 0 !important;
+  background: #f7f6ef;
+  border-right: 2px solid var(--gold);
+  border-radius: 8px;
+}
+.urdu-meaning b {
+  color: var(--green);
+  font-weight: 700;
+}
