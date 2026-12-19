@@ -46,7 +46,7 @@ export function PrayerTracker() {
   ], [includeSunnah, includeWitr]);
 
   const todayStats = useMemo(() => {
-    const values = PRAYERS.flatMap(prayer => components.map(part => records[keyFor(date, prayer, part)] ?? "Not recorded"));
+    const values = PRAYERS.flatMap(prayer => components.filter(part => part !== "Witr" || prayer === "Isha").map(part => records[keyFor(date, prayer, part)] ?? "Not recorded"));
     return {
       prayed: values.filter(v => v === "Prayed").length,
       missed: values.filter(v => v === "Missed").length,
@@ -65,7 +65,7 @@ export function PrayerTracker() {
 
   function daySummary(day: number) {
     const d = month + "-" + String(day).padStart(2, "0");
-    const values = PRAYERS.flatMap(prayer => components.map(part => records[keyFor(d, prayer, part)] ?? "Not recorded"));
+    const values = PRAYERS.flatMap(prayer => components.filter(part => part !== "Witr" || prayer === "Isha").map(part => records[keyFor(d, prayer, part)] ?? "Not recorded"));
     const explicit = values.filter(v => v !== "Not recorded").length;
     const prayed = values.filter(v => v === "Prayed").length;
     return { explicit, prayed, total: values.length };
@@ -100,7 +100,7 @@ export function PrayerTracker() {
     <div className="tracker-prayers">
       {PRAYERS.map(prayer => <article className="tracker-prayer" key={prayer}>
         <h3>{prayer}</h3>
-        {components.map(part => {
+        {components.filter(part => part !== "Witr" || prayer === "Isha").map(part => {
           const key = keyFor(date, prayer, part);
           const value = records[key] ?? "Not recorded";
           return <div className="tracker-row" key={part}>
