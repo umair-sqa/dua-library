@@ -431,3 +431,28 @@ button { -webkit-tap-highlight-color: transparent; }
  .tracker-datebar { align-items:flex-start; flex-wrap:wrap; }
  .tracker-row select { max-width:58%; }
 }
+
+
+/* Contextual supplication cards */
+.contextual-dua-section{margin:34px 0}
+.contextual-dua-section>.section-title{margin-bottom:18px}
+.contextual-dua-section .section-title p{color:var(--muted);margin:8px 0 0;max-width:650px}
+.contextual-dua-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.janazah-dua-grid{margin-top:22px}
+.contextual-dua-card{background:var(--panel, #fff);border:1px solid var(--line, #e8e3d9);border-radius:18px;padding:22px;min-width:0}
+.contextual-dua-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.contextual-dua-step{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.contextual-dua-heading h3{margin:0;font-size:17px}
+.contextual-dua-badge{display:inline-flex;align-items:center;gap:5px;color:var(--accent, #53765d);font-size:11px;white-space:nowrap}
+.contextual-dua-arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:27px;line-height:1.9;text-align:center;margin:22px 0 14px;color:var(--ink, #282b27)}
+.contextual-dua-transliteration{color:var(--muted);font-style:italic;line-height:1.7}
+.contextual-dua-translation{display:flex;flex-direction:column;gap:5px;line-height:1.65;margin:12px 0}
+.contextual-dua-translation b{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.contextual-dua-urdu{font-size:16px}
+.contextual-dua-note{background:var(--surface, #f7f5f0);padding:11px 13px;border-radius:10px;color:var(--muted);font-size:12px;line-height:1.6}
+.contextual-dua-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line, #e8e3d9);padding-top:14px;margin-top:16px}
+.contextual-dua-footer>a{font-size:12px;color:var(--accent, #53765d);text-decoration:underline}
+.contextual-dua-footer>div{display:flex;gap:8px}
+.contextual-dua-footer button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line, #e8e3d9);border-radius:9px;background:transparent;padding:8px 10px;font-size:12px;cursor:pointer}
+.contextual-dua-audio-note{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px;margin:10px 0 0;line-height:1.5}
+@media(max-width:760px){.contextual-dua-grid{grid-template-columns:1fr}.contextual-dua-card{padding:18px}.contextual-dua-arabic{font-size:24px}.contextual-dua-footer{align-items:flex-start;flex-direction:column}}
