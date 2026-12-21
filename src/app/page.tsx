@@ -22,6 +22,18 @@ const duas:Dua[]=[
 {id:10,title:"Seeking forgiveness",category:"Protection and forgiveness",arabic:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",transliteration:"Astaghfirullaha wa atubu ilayh",meaning:"I seek Allah's forgiveness and repent to Him.",source:"Sahih al-Bukhari 6307",url:"https://sunnah.com/bukhari:6307"},
 {id:11,title:"For parents",category:"Protection and forgiveness",arabic:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",transliteration:"Rabbighfir li wa liwalidayya warhamhuma kama rabbayani saghira",meaning:"My Lord, forgive me and my parents, and have mercy upon them as they raised me when I was small.",source:"Qur'an 17:24 (supplication)",url:"https://quran.com/17/24"}
 ];
+function primarySourceUrl(source:string):string|undefined{
+ const hadith=source.match(/(Sahih\\s+Al-Bukhari|Sahih\\s+Muslim|At-Tirmidhi|Abu Dawud|Abu Dawood|Ibn Majah|An-Nasai|Al-Adab Al-Mufrad)\\s*:\\s*(\\d+[a-z]?(?:\\s*\\([a-z]\\))?)/i);
+ if(hadith){
+  const collection=hadith[1].toLowerCase().replace(/[^a-z]/g,"");
+  const slug=collection.includes("bukhari")?"bukhari":collection.includes("muslim")?"muslim":collection.includes("tirmidhi")?"tirmidhi":collection.includes("dawud")?"abudawud":collection.includes("ibnmajah")?"ibnmajah":collection.includes("nasai")?"nasai":"adab";
+  const number=hadith[2].replace(/\\s*\\(([a-z])\\)/i,"$1").toLowerCase();
+  return "https://sunnah.com/"+slug+":"+number;
+ }
+ const quran=source.match(/(?:Quran\\s+(\\d{1,3})|Surah\\s+.*?(?:-|\\(|\\s)(\\d{1,3})\\)?(?:,|$))/i);
+ const chapter=quran?.[1]||quran?.[2];
+ return chapter?"https://quran.com/"+chapter:undefined;
+}
 const importedDuas:Dua[]=(hisnulMuslim.entries as Array<{title:string;category:string;arabic:string;transliteration:string;englishMeaning:string;urduMeaning:string;source:string;sourceUrl:string;variantNumber?:number;variantTotal?:number;variantNote?:string}>).map((d,i)=>({
  id:1000+i,
  title:d.title,
@@ -31,7 +43,7 @@ const importedDuas:Dua[]=(hisnulMuslim.entries as Array<{title:string;category:s
  meaning:d.englishMeaning,
  urduMeaning:d.urduMeaning,
  source:d.source,
- url:d.sourceUrl,
+ url:primarySourceUrl(d.source)||d.sourceUrl,
  variantNumber:d.variantNumber,
  variantTotal:d.variantTotal,
  variantNote:d.variantNote
