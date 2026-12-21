@@ -26,7 +26,7 @@ function primarySourceUrl(source:string):string|undefined{
  const hadith=source.match(/(Sahih\s+Al-Bukhari|Sahih\s+Muslim|At-Tirmidhi|Abu Dawud|Abu Dawood|Ibn Majah|An-Nasai|Al-Adab Al-Mufrad)\s*:\s*(\d+[a-z]?(?:\s*\([a-z]\))?)/i);
  if(hadith){
   const collection=hadith[1].toLowerCase().replace(/[^a-z]/g,"");
-  const slug=collection.includes("bukhari")?"bukhari":collection.includes("muslim")?"muslim":collection.includes("tirmidhi")?"tirmidhi":collection.includes("dawud")?"abudawud":collection.includes("ibnmajah")?"ibnmajah":collection.includes("nasai")?"nasai":"adab";
+  const slug=collection.includes("bukhari")?"bukhari":collection.includes("muslim")?"muslim":collection.includes("tirmidhi")?"tirmidhi":(collection.includes("dawud")||collection.includes("dawood"))?"abudawud":collection.includes("ibnmajah")?"ibnmajah":collection.includes("nasai")?"nasai":"adab";
   const number=hadith[2].replace(/\s*\(([a-z])\)/i,"$1").toLowerCase();
   return "https://sunnah.com/"+slug+":"+number;
  }
