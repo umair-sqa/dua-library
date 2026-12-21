@@ -55,7 +55,7 @@ export const hisnulMuslimTopics = [
   { id: 49, title: "Supplication for one afflicted by a calamity" },
   { id: 50, title: "When closing the eyes of the deceased" },
   { id: 51, title: "Supplication for the deceased at the funeral prayer" },
-  { id: 52, title: "Supplication for a child during the funeral prayer" },
+  { id: 52, title: "Supplication for the advancement of reward during the funeral prayer" },
   { id: 53, title: "Condolence" },
   { id: 54, title: "Placing the deceased in the grave" },
   { id: 55, title: "After burying the deceased" },
