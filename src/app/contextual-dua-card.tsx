@@ -27,7 +27,7 @@ export function ContextualDuaCard({ dua }: { dua: ContextualDua }) {
 
   async function copyText() {
     try {
-      await navigator.clipboard.writeText(dua.arabic + "\n" + dua.transliteration + "\n" + dua.english);
+      await navigator.clipboard.writeText(dua.arabic + "\n" + dua.transliteration + "\n" + dua.english + "\n" + dua.urdu + "\n" + dua.source + " — " + dua.sourceUrl);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
